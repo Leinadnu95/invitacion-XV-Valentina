@@ -1,0 +1,1569 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>XV Años de Valentina | Invitación Digital</title>
+  <meta name="description" content="Te invito a celebrar mis XV años el sábado 16 de enero a las 21:00 hs. Confirmá tu asistencia." />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Script elegante, Serif refinada y Sans-serif minimalista -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Cinzel:wght@400;500;600;700&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            script: ['"Alex Brush"', 'cursive'],
+            serif: ['"Cinzel"', 'serif'],
+            sans: ['"Montserrat"', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* Blindaje responsive contra desplazamiento horizontal en móviles */
+    html, body {
+      margin: 0;
+      padding: 0;
+      overflow-x: hidden;
+      max-width: 100%;
+      font-family: 'Montserrat', sans-serif;
+    }
+
+    /* Fondo principal blanco perlado y plateado luminoso con suave destello */
+    @keyframes pearlShimmer {
+      0% { background-position: 50% 0%; }
+      50% { background-position: 50% 100%; }
+      100% { background-position: 50% 0%; }
+    }
+
+    body {
+      background: linear-gradient(
+        180deg,
+        #ececf0 0%,
+        #f7f7fa 22%,
+        #ffffff 45%,
+        #e4e4e9 68%,
+        #d4d4dc 84%,
+        #ececf1 100%
+      );
+      background-size: 100% 160%;
+      animation: pearlShimmer 16s ease-in-out infinite;
+      color: #27272a;
+      min-height: 100vh;
+    }
+
+    /* Canvas fijo de brillo plateado, franja de glitter y luces bokeh blancas */
+    #sparkle-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    /* Tarjeta principal con cristal esmerilado blanco-perlado traslúcido */
+    .invitation-shell {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(
+        180deg,
+        rgba(255, 255, 255, 0.56) 0%,
+        rgba(250, 250, 252, 0.46) 45%,
+        rgba(244, 244, 248, 0.58) 100%
+      );
+      backdrop-filter: blur(7px);
+      -webkit-backdrop-filter: blur(7px);
+      border-left: 1px solid rgba(255, 255, 255, 0.9);
+      border-right: 1px solid rgba(255, 255, 255, 0.9);
+      box-shadow:
+        0 0 45px rgba(161, 161, 170, 0.25),
+        inset 0 0 36px rgba(255, 255, 255, 0.75);
+    }
+
+    /* Texto script y títulos en acabado plateado-grafito metálico legible sobre fondo claro */
+    .silver-text {
+      background: linear-gradient(180deg, #18181b 0%, #52525b 42%, #27272a 72%, #71717a 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      filter: drop-shadow(0 2px 10px rgba(255, 255, 255, 0.95));
+    }
+
+    /* Divisor fino plateado */
+    .silver-divider {
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(113, 113, 122, 0.55), transparent);
+      box-shadow: 0 1px 4px rgba(255, 255, 255, 0.85);
+    }
+
+    /* Botón minimalista elegante de alto contraste con barrido plateado */
+    .btn-silver {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(180deg, #3f3f46 0%, #27272a 100%);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.7);
+      transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+    }
+
+    .btn-silver::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -120%;
+      width: 70%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.45), transparent);
+      transform: skewX(-22deg);
+      transition: left 0.65s ease;
+    }
+
+    .btn-silver:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 24px rgba(63, 63, 70, 0.28);
+    }
+
+    .btn-silver:hover::after {
+      left: 140%;
+    }
+
+    .btn-silver:active {
+      transform: translateY(0);
+    }
+
+    /* Balanceo suave del conjunto principal de bolas disco */
+    @keyframes discoSway {
+      0%, 100% { transform: rotate(-2.5deg); }
+      50% { transform: rotate(2.5deg); }
+    }
+
+    .disco-sway {
+      transform-origin: top center;
+      animation: discoSway 5.5s ease-in-out infinite;
+    }
+
+    /* Bandas de brillo plateado y cintas metálicas en la portada (estilo referencia) */
+    .hero-feature-frame {
+      position: relative;
+      width: calc(100% + 2.5rem);
+      margin-left: -1.25rem;
+      margin-right: -1.25rem;
+    }
+
+    @media (min-width: 640px) {
+      .hero-feature-frame {
+        width: calc(100% + 5rem);
+        margin-left: -2.5rem;
+        margin-right: -2.5rem;
+      }
+    }
+
+    .silver-ribbon {
+      height: 6px;
+      width: 100%;
+      background: linear-gradient(
+        90deg,
+        #52525b 0%,
+        #a1a1aa 16%,
+        #d4d4d8 32%,
+        #ffffff 50%,
+        #d4d4d8 68%,
+        #a1a1aa 84%,
+        #52525b 100%
+      );
+      box-shadow:
+        0 1px 3px rgba(39, 39, 42, 0.32),
+        0 -1px 3px rgba(39, 39, 42, 0.22),
+        inset 0 1px 0 rgba(255, 255, 255, 0.9);
+    }
+
+    .hero-satin-band {
+      background: linear-gradient(
+        135deg,
+        rgba(220, 222, 228, 0.94) 0%,
+        rgba(244, 245, 248, 0.96) 35%,
+        rgba(255, 255, 255, 0.97) 52%,
+        rgba(232, 234, 240, 0.95) 78%,
+        rgba(212, 214, 222, 0.94) 100%
+      );
+      box-shadow:
+        inset 0 10px 24px rgba(255, 255, 255, 0.7),
+        inset 0 -10px 24px rgba(161, 161, 170, 0.18);
+    }
+
+    .hero-glitter-strip {
+      position: relative;
+      width: 100%;
+      height: 78px;
+      overflow: hidden;
+    }
+
+    @media (min-width: 640px) {
+      .hero-glitter-strip {
+        height: 92px;
+      }
+    }
+
+    .hero-glitter-canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+
+    /* Animaciones suaves para los elementos estilo collage */
+    @keyframes collageFloat {
+      0%, 100% { transform: translateY(0px) rotate(var(--rot, 0deg)); }
+      50% { transform: translateY(-7px) rotate(calc(var(--rot, 0deg) + 2deg)); }
+    }
+
+    @keyframes collagePulse {
+      0%, 100% { opacity: 0.72; transform: scale(0.94) rotate(var(--rot, 0deg)); }
+      50% { opacity: 1; transform: scale(1.07) rotate(var(--rot, 0deg)); }
+    }
+
+    .collage-item {
+      pointer-events: none;
+      user-select: none;
+      filter: drop-shadow(0 4px 10px rgba(63, 63, 70, 0.22)) drop-shadow(0 0 8px rgba(255, 255, 255, 0.85));
+    }
+
+    .collage-float {
+      animation: collageFloat 6.5s ease-in-out infinite;
+    }
+
+    .collage-float-delay {
+      animation: collageFloat 7.5s ease-in-out 1.4s infinite;
+    }
+
+    .collage-twinkle {
+      animation: collagePulse 3.6s ease-in-out infinite;
+    }
+
+    .collage-twinkle-delay {
+      animation: collagePulse 4.2s ease-in-out 1.1s infinite;
+    }
+
+    /* Animación suave de aparición al hacer scroll */
+    .reveal {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-pink-200 selection:text-zinc-900">
+
+  <!-- Definiciones SVG compartidas: acabados plateados, bolas de disco espejo con estrellas rosadas y elementos collage -->
+  <svg width="0" height="0" class="absolute" aria-hidden="true">
+    <defs>
+      <!-- Degradados plateados metálicos -->
+      <linearGradient id="silverMetallic" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#ffffff" />
+        <stop offset="25%" stop-color="#d4d4d8" />
+        <stop offset="52%" stop-color="#71717a" />
+        <stop offset="78%" stop-color="#e4e4e7" />
+        <stop offset="100%" stop-color="#52525b" />
+      </linearGradient>
+
+      <linearGradient id="silverBright" x1="0%" y1="0%" x2="0%" y2="100%">
+        <stop offset="0%" stop-color="#ffffff" />
+        <stop offset="50%" stop-color="#a1a1aa" />
+        <stop offset="100%" stop-color="#52525b" />
+      </linearGradient>
+
+      <!-- Degradados rosados brillantes a tono con las estrellas de la bola disco -->
+      <linearGradient id="pinkGlitter" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#fff1f7" />
+        <stop offset="38%" stop-color="#fbcfe8" />
+        <stop offset="72%" stop-color="#f472b6" />
+        <stop offset="100%" stop-color="#db2777" />
+      </linearGradient>
+
+      <linearGradient id="pinkKiss" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#fce7f3" />
+        <stop offset="30%" stop-color="#f9a8d4" />
+        <stop offset="68%" stop-color="#ec4899" />
+        <stop offset="100%" stop-color="#be185d" />
+      </linearGradient>
+
+      <!-- Símbolo: Estrella plateada de 5 puntas -->
+      <symbol id="icon-star-5" viewBox="0 0 64 64">
+        <polygon
+          points="32,4 40,22 60,24 45,38 49,58 32,48 15,58 19,38 4,24 24,22"
+          fill="url(#silverMetallic)"
+          stroke="#ffffff"
+          stroke-width="1.4"
+          stroke-linejoin="round"
+        />
+      </symbol>
+
+      <!-- Símbolo: Estrella rosada de 5 puntas con brillo -->
+      <symbol id="icon-star-pink" viewBox="0 0 64 64">
+        <polygon
+          points="32,4 40,22 60,24 45,38 49,58 32,48 15,58 19,38 4,24 24,22"
+          fill="url(#pinkGlitter)"
+          stroke="#ffffff"
+          stroke-width="1.4"
+          stroke-linejoin="round"
+        />
+        <circle cx="29" cy="24" r="1.8" fill="#ffffff" opacity="0.95" />
+        <circle cx="38" cy="34" r="1.4" fill="#ffffff" opacity="0.9" />
+        <circle cx="25" cy="39" r="1.2" fill="#ffffff" opacity="0.85" />
+      </symbol>
+
+      <!-- Símbolo: Destello plateado de 4 puntas -->
+      <symbol id="icon-sparkle-4" viewBox="0 0 48 48">
+        <path
+          d="M24 2 C25 18 30 23 46 24 C30 25 25 30 24 46 C23 30 18 25 2 24 C18 23 23 18 24 2 Z"
+          fill="url(#silverBright)"
+          stroke="#ffffff"
+          stroke-width="0.8"
+        />
+      </symbol>
+
+      <!-- Símbolo: Destello rosado de 4 puntas -->
+      <symbol id="icon-sparkle-pink" viewBox="0 0 48 48">
+        <path
+          d="M24 2 C25 18 30 23 46 24 C30 25 25 30 24 46 C23 30 18 25 2 24 C18 23 23 18 24 2 Z"
+          fill="url(#pinkGlitter)"
+          stroke="#ffffff"
+          stroke-width="0.9"
+        />
+      </symbol>
+
+      <!-- Símbolo: Besito (labios plateados brillantes estilo collage) -->
+      <symbol id="icon-kiss" viewBox="0 0 120 76">
+        <path
+          d="M10 38 C24 18, 44 10, 56 20 C58 22, 62 22, 64 20 C76 10, 96 18, 110 38 C94 34, 78 36, 60 39 C42 36, 26 34, 10 38 Z"
+          fill="url(#silverMetallic)"
+          stroke="#ffffff"
+          stroke-width="1.2"
+        />
+        <path
+          d="M14 42 C32 45, 46 43, 60 44 C74 43, 88 45, 106 42 C94 64, 76 70, 60 70 C44 70, 26 64, 14 42 Z"
+          fill="url(#silverMetallic)"
+          stroke="#ffffff"
+          stroke-width="1.2"
+        />
+        <path d="M36 24 L38 32 M48 22 L49 33 M72 22 L71 33 M84 24 L82 32" stroke="#3f3f46" stroke-width="1" stroke-linecap="round" opacity="0.65" />
+        <path d="M36 52 L40 60 M52 50 L54 64 M68 50 L66 64 M84 52 L80 60" stroke="#3f3f46" stroke-width="1" stroke-linecap="round" opacity="0.65" />
+        <circle cx="44" cy="27" r="1.6" fill="#ffffff" />
+        <circle cx="77" cy="28" r="1.4" fill="#ffffff" />
+        <circle cx="60" cy="56" r="1.8" fill="#ffffff" />
+        <circle cx="48" cy="59" r="1.2" fill="#ffffff" />
+      </symbol>
+
+      <!-- Símbolo: Besito rosado brillante para el nombre Valentina -->
+      <symbol id="icon-kiss-pink" viewBox="0 0 120 76">
+        <path
+          d="M10 38 C24 18, 44 10, 56 20 C58 22, 62 22, 64 20 C76 10, 96 18, 110 38 C94 34, 78 36, 60 39 C42 36, 26 34, 10 38 Z"
+          fill="url(#pinkKiss)"
+          stroke="#ffffff"
+          stroke-width="1.2"
+        />
+        <path
+          d="M14 42 C32 45, 46 43, 60 44 C74 43, 88 45, 106 42 C94 64, 76 70, 60 70 C44 70, 26 64, 14 42 Z"
+          fill="url(#pinkKiss)"
+          stroke="#ffffff"
+          stroke-width="1.2"
+        />
+        <path d="M36 24 L38 32 M48 22 L49 33 M72 22 L71 33 M84 24 L82 32" stroke="#9d174d" stroke-width="1" stroke-linecap="round" opacity="0.55" />
+        <path d="M36 52 L40 60 M52 50 L54 64 M68 50 L66 64 M84 52 L80 60" stroke="#9d174d" stroke-width="1" stroke-linecap="round" opacity="0.55" />
+        <circle cx="44" cy="27" r="1.7" fill="#ffffff" />
+        <circle cx="77" cy="28" r="1.5" fill="#ffffff" />
+        <circle cx="60" cy="56" r="1.9" fill="#ffffff" />
+        <circle cx="48" cy="59" r="1.3" fill="#ffffff" />
+      </symbol>
+
+      <!-- Símbolo: Copa de martini plateada metálica (tallo con rectángulo metálico visible) -->
+      <symbol id="icon-martini" viewBox="0 0 100 140">
+        <line x1="20" y1="12" x2="60" y2="56" stroke="#71717a" stroke-width="1.8" stroke-linecap="round" />
+        <polygon points="16,24 84,24 50,70" fill="url(#silverMetallic)" fill-opacity="0.35" stroke="#52525b" stroke-width="1.8" stroke-linejoin="round" />
+        <polygon points="26,37 74,37 50,68" fill="url(#silverMetallic)" fill-opacity="0.75" />
+        <circle cx="52" cy="48" r="5" fill="#ffffff" stroke="#52525b" stroke-width="1.2" />
+        <rect x="48.2" y="69" width="3.6" height="54" rx="1.8" fill="url(#silverMetallic)" stroke="#52525b" stroke-width="0.7" />
+        <ellipse cx="50" cy="124" rx="22" ry="4.5" fill="url(#silverMetallic)" stroke="#52525b" stroke-width="1.2" />
+        <path d="M76 18 L78 23 L83 25 L78 27 L76 32 L74 27 L69 25 L74 23 Z" fill="#ffffff" stroke="#a1a1aa" stroke-width="0.5" />
+      </symbol>
+
+      <!-- Símbolo: Corona / Tiara plateada de XV -->
+      <symbol id="icon-crown" viewBox="0 0 180 95">
+        <path
+          d="M16 78 Q90 60 164 78"
+          fill="none"
+          stroke="url(#silverMetallic)"
+          stroke-width="4"
+          stroke-linecap="round"
+        />
+        <path
+          d="M22 74 C24 48, 42 42, 54 66 C56 32, 74 22, 90 16 C106 22, 124 32, 126 66 C138 42, 156 48, 158 74"
+          fill="none"
+          stroke="url(#silverMetallic)"
+          stroke-width="2.8"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+        <path
+          d="M42 70 C54 44, 72 44, 90 62 C108 44, 126 44, 138 70"
+          fill="none"
+          stroke="#ffffff"
+          stroke-width="1.6"
+          opacity="0.95"
+        />
+        <circle cx="90" cy="14" r="5" fill="#ffffff" stroke="#71717a" stroke-width="1.2" />
+        <circle cx="58" cy="36" r="3.5" fill="#f4f4f5" stroke="#71717a" stroke-width="1" />
+        <circle cx="122" cy="36" r="3.5" fill="#f4f4f5" stroke="#71717a" stroke-width="1" />
+        <circle cx="30" cy="52" r="2.8" fill="#ffffff" stroke="#71717a" stroke-width="0.8" />
+        <circle cx="150" cy="52" r="2.8" fill="#ffffff" stroke="#71717a" stroke-width="0.8" />
+        <polygon points="90,34 95,43 90,52 85,43" fill="#ffffff" stroke="#71717a" stroke-width="0.8" />
+        <path d="M90 1 L91.8 7 L98 8.8 L91.8 10.6 L90 16.5 L88.2 10.6 L82 8.8 L88.2 7 Z" fill="#ffffff" />
+      </symbol>
+    </defs>
+  </svg>
+
+  <!-- Canvas animado de brillo plateado, franja de glitter y luces bokeh blancas -->
+  <canvas id="sparkle-canvas" aria-hidden="true"></canvas>
+
+  <!-- Contenedor principal mobile-first centrado -->
+  <main class="relative z-10 min-h-screen w-full flex justify-center overflow-x-hidden">
+    <div class="invitation-shell w-full max-w-[500px] min-h-screen flex flex-col items-center px-5 sm:px-10 pb-16">
+
+      <!-- =========================================================
+           1. PORTADA (HERO) CON BOLA DE DISCO REALISTA Y BANDAS DE BRILLO
+           ========================================================= -->
+      <header class="relative w-full min-h-[92vh] flex flex-col items-center justify-between pt-0 pb-10 text-center">
+        <!-- Detalles collage en portada (sin bola disco duplicada arriba a la derecha) -->
+        <svg class="collage-item collage-twinkle absolute top-14 -left-1 w-7 h-7 sm:w-9 sm:h-9 z-0" style="--rot: -14deg" aria-hidden="true">
+          <use href="#icon-star-5" />
+        </svg>
+        <svg class="collage-item collage-twinkle-delay absolute top-28 left-7 w-5 h-5 z-0" aria-hidden="true">
+          <use href="#icon-sparkle-pink" />
+        </svg>
+        <svg class="collage-item collage-twinkle absolute top-16 right-4 w-6 h-6 sm:w-7 sm:h-7 opacity-95 z-0" style="--rot: 16deg" aria-hidden="true">
+          <use href="#icon-star-pink" />
+        </svg>
+        <svg class="collage-item collage-float absolute top-[62%] -right-2 sm:right-0 w-16 h-11 sm:w-20 sm:h-14 opacity-95 z-20" style="--rot: -12deg" aria-hidden="true">
+          <use href="#icon-kiss-pink" />
+        </svg>
+        <svg class="collage-item collage-float-delay absolute bottom-16 left-1 w-6 h-6 sm:w-8 sm:h-8 opacity-95 z-20" style="--rot: 15deg" aria-hidden="true">
+          <use href="#icon-star-pink" />
+        </svg>
+
+        <!-- Conjunto principal de bolas de disco realistas con estrellas rosadas colgando -->
+        <div class="disco-sway relative z-10 flex flex-col items-center mb-2">
+          <div class="w-[1.5px] h-10 sm:h-14 bg-gradient-to-b from-zinc-400/50 via-zinc-500 to-zinc-700"></div>
+          <div class="relative -mt-2">
+            <canvas class="disco-cluster-canvas w-28 h-32 sm:w-36 sm:h-40 drop-shadow-[0_12px_24px_rgba(39,39,42,0.34)]" role="img" aria-label="Bolas de disco plateadas realistas con estrellas rosadas"></canvas>
+          </div>
+        </div>
+
+        <!-- Bloque central con brillos plateados separados por cintas metálicas (estilo referencia) -->
+        <div class="hero-feature-frame relative z-10 my-auto flex flex-col items-center">
+          <!-- Banda superior de glitter plateado denso -->
+          <div class="hero-glitter-strip">
+            <canvas id="hero-glitter-top" class="hero-glitter-canvas" aria-hidden="true"></canvas>
+          </div>
+
+          <!-- Cinta metálica plateada superior -->
+          <div class="silver-ribbon"></div>
+
+          <!-- Franja central satinada con MIS XV AÑOS y Valentina intactos -->
+          <div class="hero-satin-band w-full px-6 sm:px-10 py-6 sm:py-8 flex flex-col items-center">
+            <!-- Corona plateada de XV -->
+            <svg class="collage-item w-24 h-12 sm:w-28 sm:h-14 mb-1" aria-hidden="true">
+              <use href="#icon-crown" />
+            </svg>
+
+            <p class="text-[11px] sm:text-xs tracking-[0.42em] uppercase text-zinc-600 font-medium mb-2">
+              MIS XV AÑOS
+            </p>
+
+            <h1 class="font-script text-6xl sm:text-8xl leading-none silver-text py-2 select-none">
+              Valentina
+            </h1>
+
+            <div class="w-28 silver-divider my-3"></div>
+
+            <p class="text-xs sm:text-sm tracking-[0.26em] uppercase text-zinc-700 font-medium">
+              16 · Enero · 21:00 Hs
+            </p>
+          </div>
+
+          <!-- Cinta metálica plateada inferior -->
+          <div class="silver-ribbon"></div>
+
+          <!-- Banda inferior de glitter plateado denso -->
+          <div class="hero-glitter-strip">
+            <canvas id="hero-glitter-bottom" class="hero-glitter-canvas" aria-hidden="true"></canvas>
+          </div>
+        </div>
+
+        <!-- Indicador suave para deslizar hacia abajo -->
+        <a href="#conteo" aria-label="Deslizar hacia abajo" class="relative z-10 mt-3 group flex flex-col items-center gap-2 text-zinc-600 hover:text-zinc-900 transition-colors">
+          <span class="text-[10px] tracking-[0.3em] uppercase font-medium">Deslizá</span>
+          <svg class="w-4 h-4 animate-bounce" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+          </svg>
+        </a>
+      </header>
+
+      <div class="w-4/5 silver-divider my-2"></div>
+
+      <!-- =========================================================
+           2. CONTEO REGRESIVO ("SOLO FALTAN")
+           ========================================================= -->
+      <section id="conteo" class="reveal relative w-full py-12 text-center flex flex-col items-center">
+        <!-- Elementos Collage Conteo -->
+        <svg class="collage-item collage-twinkle absolute top-5 left-1 w-6 h-6 opacity-90 z-0" style="--rot: -10deg" aria-hidden="true">
+          <use href="#icon-star-5" />
+        </svg>
+        <svg class="collage-item collage-twinkle-delay absolute top-8 right-2 w-6 h-6 opacity-95 z-0" style="--rot: 14deg" aria-hidden="true">
+          <use href="#icon-star-pink" />
+        </svg>
+        <svg class="collage-item collage-twinkle absolute bottom-4 left-4 w-4 h-4 opacity-90 z-0" aria-hidden="true">
+          <use href="#icon-sparkle-pink" />
+        </svg>
+        <svg class="collage-item collage-float absolute -bottom-4 -right-3 sm:-right-1 w-14 h-20 sm:w-16 sm:h-24 opacity-90 z-0" style="--rot: 10deg" aria-hidden="true">
+          <use href="#icon-martini" />
+        </svg>
+
+        <h2 class="relative z-10 font-script text-5xl sm:text-6xl silver-text mb-6">
+          Solo Faltan
+        </h2>
+
+        <!-- Contador en tiempo real -->
+        <div class="relative z-10 grid grid-cols-4 gap-2 sm:gap-4 w-full max-w-sm">
+          <div class="flex flex-col items-center py-3 px-1 rounded-xl bg-white/75 border border-zinc-300/80 shadow-[0_6px_18px_rgba(113,113,122,0.14)]">
+            <span id="cd-days" class="font-serif text-2xl sm:text-4xl font-semibold text-zinc-800 tracking-wide">00</span>
+            <span class="text-[9px] sm:text-[11px] tracking-[0.14em] sm:tracking-[0.2em] uppercase text-zinc-600 font-medium mt-1">Días</span>
+          </div>
+
+          <div class="flex flex-col items-center py-3 px-1 rounded-xl bg-white/75 border border-zinc-300/80 shadow-[0_6px_18px_rgba(113,113,122,0.14)]">
+            <span id="cd-hours" class="font-serif text-2xl sm:text-4xl font-semibold text-zinc-800 tracking-wide">00</span>
+            <span class="text-[9px] sm:text-[11px] tracking-[0.14em] sm:tracking-[0.2em] uppercase text-zinc-600 font-medium mt-1">Horas</span>
+          </div>
+
+          <div class="flex flex-col items-center py-3 px-1 rounded-xl bg-white/75 border border-zinc-300/80 shadow-[0_6px_18px_rgba(113,113,122,0.14)]">
+            <span id="cd-minutes" class="font-serif text-2xl sm:text-4xl font-semibold text-zinc-800 tracking-wide">00</span>
+            <span class="text-[9px] sm:text-[11px] tracking-[0.14em] sm:tracking-[0.2em] uppercase text-zinc-600 font-medium mt-1">Minutos</span>
+          </div>
+
+          <div class="flex flex-col items-center py-3 px-1 rounded-xl bg-white/75 border border-zinc-300/80 shadow-[0_6px_18px_rgba(113,113,122,0.14)]">
+            <span id="cd-seconds" class="font-serif text-2xl sm:text-4xl font-semibold text-zinc-800 tracking-wide">00</span>
+            <span class="text-[9px] sm:text-[11px] tracking-[0.14em] sm:tracking-[0.2em] uppercase text-zinc-600 font-medium mt-1">Segundos</span>
+          </div>
+        </div>
+
+        <p id="cd-status" class="relative z-10 hidden mt-4 text-xs tracking-[0.2em] uppercase text-zinc-700 font-medium">
+          ¡Llegó el gran día!
+        </p>
+      </section>
+
+      <div class="w-4/5 silver-divider my-2"></div>
+
+      <!-- =========================================================
+           3. FECHA Y HORA + AGENDAR EN GOOGLE CALENDAR
+           ========================================================= -->
+      <section id="fecha" class="reveal relative w-full py-12 text-center flex flex-col items-center">
+        <!-- Racimo de bolas de disco realistas con estrellas rosadas en esquina inferior izquierda -->
+        <canvas class="disco-cluster-canvas collage-item absolute -bottom-10 -left-14 w-32 h-36 sm:w-40 sm:h-48 opacity-95 z-0" aria-hidden="true"></canvas>
+        <svg class="collage-item collage-twinkle absolute bottom-14 left-12 w-5 h-5 sm:w-6 sm:h-6 opacity-95 z-0" style="--rot: 18deg" aria-hidden="true">
+          <use href="#icon-star-pink" />
+        </svg>
+        <svg class="collage-item collage-twinkle-delay absolute top-6 right-1 w-6 h-6 opacity-90 z-0" aria-hidden="true">
+          <use href="#icon-sparkle-4" />
+        </svg>
+        <svg class="collage-item collage-twinkle absolute top-14 left-2 w-5 h-5 opacity-90 z-0" style="--rot: -18deg" aria-hidden="true">
+          <use href="#icon-star-pink" />
+        </svg>
+
+        <!-- Mes centrado -->
+        <p class="relative z-10 font-serif text-xl sm:text-2xl tracking-[0.35em] uppercase text-zinc-700 font-medium mb-3">
+          ENERO
+        </p>
+
+        <!-- Bloque de fecha estilo invitación -->
+        <div class="relative z-10 w-full max-w-xs border-y border-zinc-400/70 bg-white/55 rounded-lg py-4 my-1 flex items-center justify-between px-1 sm:px-2">
+          <span class="font-serif text-sm sm:text-xl tracking-[0.14em] sm:tracking-[0.2em] uppercase text-zinc-800 font-medium w-1/3 text-center whitespace-nowrap">
+            SÁBADO
+          </span>
+
+          <span class="font-serif text-4xl sm:text-6xl font-bold text-zinc-900 leading-none px-3 sm:px-4 border-x border-zinc-400/60">
+            16
+          </span>
+
+          <span class="font-serif text-sm sm:text-xl tracking-[0.08em] sm:tracking-[0.12em] uppercase text-zinc-800 font-medium w-1/3 text-center whitespace-nowrap">
+            21:00 HS
+          </span>
+        </div>
+
+        <p class="relative z-10 text-[11px] tracking-[0.28em] uppercase text-zinc-600 font-medium mt-3 mb-7">
+          2027
+        </p>
+
+        <!-- Botón Agendar en Google Calendar -->
+        <a
+          href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=XV+A%C3%B1os+de+Valentina&dates=20270117T000000Z/20270117T080000Z&details=Te+invito+a+celebrar+una+noche+inolvidable+en+los+XV+a%C3%B1os+de+Valentina.&location=Sal%C3%B3n,+Nicol%C3%A1s+Serpa+7581,+Mendoza"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="relative z-10 btn-silver w-full max-w-xs py-3.5 px-6 rounded-lg text-xs font-medium tracking-[0.22em] uppercase text-center shadow-lg"
+        >
+          AGENDAR - CLICK
+        </a>
+      </section>
+
+      <div class="w-4/5 silver-divider my-2"></div>
+
+      <!-- =========================================================
+           4. UBICACIÓN ("LUGAR")
+           ========================================================= -->
+      <section id="lugar" class="reveal relative w-full py-12 text-center flex flex-col items-center">
+        <!-- Elementos Collage Ubicación -->
+        <svg class="collage-item collage-float-delay absolute top-8 -left-2 sm:left-0 w-14 h-9 sm:w-16 sm:h-11 opacity-90 z-0" style="--rot: 14deg" aria-hidden="true">
+          <use href="#icon-kiss" />
+        </svg>
+        <svg class="collage-item collage-twinkle absolute top-14 right-1 sm:right-3 w-7 h-7 sm:w-8 sm:h-8 opacity-95 z-0" style="--rot: -12deg" aria-hidden="true">
+          <use href="#icon-star-pink" />
+        </svg>
+        <svg class="collage-item collage-twinkle-delay absolute bottom-6 right-4 w-5 h-5 opacity-90 z-0" aria-hidden="true">
+          <use href="#icon-sparkle-4" />
+        </svg>
+        <svg class="collage-item collage-twinkle absolute bottom-10 left-3 w-5 h-5 opacity-90 z-0" style="--rot: 10deg" aria-hidden="true">
+          <use href="#icon-sparkle-pink" />
+        </svg>
+
+        <!-- Ícono minimalista de pin de ubicación -->
+        <div class="relative z-10 w-12 h-12 rounded-full border border-zinc-400/70 bg-white/75 flex items-center justify-center mb-3 shadow-sm">
+          <svg class="w-6 h-6 text-zinc-800" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z" />
+            <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z" />
+          </svg>
+        </div>
+
+        <h2 class="relative z-10 font-script text-5xl sm:text-6xl silver-text mb-3">
+          Lugar
+        </h2>
+
+        <p class="relative z-10 text-sm sm:text-base tracking-[0.24em] uppercase text-zinc-900 font-semibold">
+          Salón
+        </p>
+        <p class="relative z-10 text-xs sm:text-sm tracking-[0.14em] text-zinc-700 font-normal mt-1.5 mb-7">
+          Nicolás Serpa 7581, Mendoza
+        </p>
+
+        <!-- Botón Cómo Llegar -->
+        <a
+          href="https://maps.app.goo.gl/eNuN9xY1NMQXxdNG8?g_st=aw"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="relative z-10 btn-silver w-full max-w-xs py-3.5 px-6 rounded-lg text-xs font-medium tracking-[0.22em] uppercase text-center shadow-lg"
+        >
+          CÓMO LLEGAR - CLICK
+        </a>
+      </section>
+
+      <div class="w-4/5 silver-divider my-2"></div>
+
+      <!-- =========================================================
+           5. CONFIRMAR ASISTENCIA POR WHATSAPP ("CONFIRMAR")
+           ========================================================= -->
+      <section id="confirmar" class="reveal relative w-full py-12 text-center flex flex-col items-center">
+        <!-- Elementos Collage Confirmar + Racimo de bolas de disco realistas con estrellas rosadas -->
+        <svg class="collage-item collage-float absolute top-6 -left-3 sm:-left-1 w-14 h-20 sm:w-16 sm:h-24 opacity-90 z-0" style="--rot: -10deg" aria-hidden="true">
+          <use href="#icon-martini" />
+        </svg>
+        <svg class="collage-item collage-twinkle absolute top-12 right-2 w-6 h-6 opacity-95 z-0" style="--rot: -15deg" aria-hidden="true">
+          <use href="#icon-star-pink" />
+        </svg>
+        <canvas class="disco-cluster-canvas collage-item absolute -bottom-10 -right-14 w-32 h-36 sm:w-40 sm:h-48 opacity-95 z-0" aria-hidden="true"></canvas>
+        <svg class="collage-item collage-twinkle-delay absolute bottom-12 right-12 w-5 h-5 opacity-90 z-0" style="--rot: 22deg" aria-hidden="true">
+          <use href="#icon-star-5" />
+        </svg>
+        <svg class="collage-item collage-twinkle absolute bottom-16 left-2 w-5 h-5 opacity-95 z-0" style="--rot: 12deg" aria-hidden="true">
+          <use href="#icon-star-pink" />
+        </svg>
+
+        <!-- Ícono minimalista de WhatsApp -->
+        <div class="relative z-10 w-12 h-12 rounded-full border border-zinc-400/70 bg-white/75 flex items-center justify-center mb-3 shadow-sm">
+          <svg class="w-6 h-6 text-zinc-800" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 11.5a8.38 8.38 0 01-.9 3.8 8.5 8.5 0 01-7.6 4.7 8.38 8.38 0 01-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 01-.9-3.8 8.5 8.5 0 014.7-7.6 8.38 8.38 0 013.8-.9h.5a8.48 8.48 0 018 8v.5z" />
+          </svg>
+        </div>
+
+        <h2 class="relative z-10 font-script text-5xl sm:text-6xl silver-text mb-3">
+          Confirmar
+        </h2>
+
+        <p class="relative z-10 text-xs sm:text-sm text-zinc-700 font-normal leading-relaxed max-w-xs mb-7">
+          Tenés tiempo hasta el <span class="text-zinc-900 font-semibold">1 de enero</span> para confirmar tu asistencia
+        </p>
+
+        <!-- Formulario interactivo minimalista -->
+        <form id="rsvp-form" class="relative z-10 w-full max-w-xs flex flex-col gap-4" novalidate>
+          <!-- Campo opcional de nombre -->
+          <div class="text-left">
+            <label for="guest-name" class="block text-[10px] tracking-[0.2em] uppercase text-zinc-700 font-medium mb-1.5 pl-1">
+              Tu nombre y apellido (opcional)
+            </label>
+            <input
+              id="guest-name"
+              type="text"
+              placeholder="Ej: Sofía González"
+              autocomplete="name"
+              class="w-full rounded-lg bg-white/80 border border-zinc-400/70 px-4 py-3 text-sm text-zinc-900 placeholder-zinc-400 focus:outline-none focus:border-zinc-700 focus:bg-white transition-colors shadow-sm"
+            />
+          </div>
+
+          <!-- Selector de cantidad de asistentes -->
+          <div class="rounded-lg bg-white/80 border border-zinc-400/70 px-4 py-3 flex items-center justify-between shadow-sm">
+            <span class="text-[11px] tracking-[0.16em] uppercase text-zinc-800 font-medium">
+              ¿Cuántos asisten?
+            </span>
+
+            <div class="flex items-center gap-3">
+              <button
+                type="button"
+                id="btn-decrease"
+                aria-label="Disminuir cantidad"
+                class="w-9 h-9 rounded-full border border-zinc-400 bg-zinc-100 hover:bg-zinc-200 text-zinc-800 text-lg leading-none flex items-center justify-center transition-colors"
+              >
+                −
+              </button>
+
+              <span id="guest-count" class="font-serif text-xl font-semibold text-zinc-900 min-w-[1.5rem] text-center">
+                1
+              </span>
+
+              <button
+                type="button"
+                id="btn-increase"
+                aria-label="Aumentar cantidad"
+                class="w-9 h-9 rounded-full border border-zinc-400 bg-zinc-100 hover:bg-zinc-200 text-zinc-800 text-lg leading-none flex items-center justify-center transition-colors"
+              >
+                +
+              </button>
+            </div>
+          </div>
+
+          <p id="guest-summary" class="text-[11px] tracking-[0.12em] text-zinc-700 font-medium -mt-1">
+            Confirmás asistencia para 1 persona
+          </p>
+
+          <!-- Botón de envío directo a WhatsApp -->
+          <button
+            type="submit"
+            class="btn-silver w-full py-3.5 px-6 rounded-lg text-xs font-medium tracking-[0.2em] uppercase text-center shadow-lg flex items-center justify-center gap-2.5 mt-1"
+          >
+            <svg class="w-4 h-4 shrink-0" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12.031 2C6.506 2 2.01 6.494 2.01 12.02c0 1.766.461 3.488 1.337 5.004L2 22l5.106-1.339a9.97 9.97 0 004.925 1.298h.004c5.524 0 10.02-4.494 10.02-10.02C22.055 6.494 17.556 2 12.031 2zm5.838 14.172c-.246.693-1.44 1.326-1.988 1.409-.506.076-1.158.108-1.87-.118-.433-.137-.988-.321-1.701-.629-2.993-1.292-4.948-4.324-5.098-4.524-.149-.2-1.216-1.618-1.216-3.086 0-1.468.768-2.189 1.04-2.487.272-.298.594-.373.792-.373.198 0 .396.002.569.01.183.009.428-.069.669.511.246.594.84 2.049.914 2.198.074.149.124.322.025.52-.099.198-.149.322-.297.496-.149.174-.313.388-.446.52-.149.149-.304.31-.13.608.173.298.771 1.273 1.656 2.062 1.139 1.015 2.099 1.33 2.397 1.479.298.149.471.124.644-.074.173-.198.743-.868.941-1.166.198-.298.396-.248.669-.149.272.099 1.733.818 2.03.967.298.149.496.223.569.347.074.124.074.718-.173 1.411z" />
+            </svg>
+            <span>CONFIRMAR ASISTENCIA</span>
+          </button>
+
+          <!-- Mensaje de feedback inline -->
+          <p id="rsvp-feedback" class="hidden text-xs text-zinc-800 bg-white/85 border border-zinc-300 rounded-lg py-2 px-3 shadow-sm">
+            Abriendo WhatsApp con tu confirmación...
+          </p>
+        </form>
+      </section>
+
+      <div class="w-4/5 silver-divider my-2"></div>
+
+      <!-- =========================================================
+           6. CIERRE MINIMALISTA
+           ========================================================= -->
+      <footer class="reveal relative w-full pt-8 pb-4 text-center flex flex-col items-center">
+        <!-- Detalles collage de cierre -->
+        <svg class="collage-item collage-twinkle absolute top-2 left-3 w-5 h-5 opacity-95 z-0" style="--rot: -15deg" aria-hidden="true">
+          <use href="#icon-star-pink" />
+        </svg>
+        <svg class="collage-item collage-twinkle-delay absolute bottom-2 right-3 w-5 h-5 opacity-95 z-0" aria-hidden="true">
+          <use href="#icon-sparkle-pink" />
+        </svg>
+
+        <div class="relative z-10 flex items-center justify-center gap-3 mb-4">
+          <span class="w-10 h-[1px] bg-gradient-to-r from-transparent to-zinc-500/70"></span>
+          <svg class="w-3.5 h-3.5 text-zinc-700" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12 2L14.4 9.6L22 12L14.4 14.4L12 22L9.6 14.4L2 12L9.6 9.6L12 2Z" />
+          </svg>
+          <span class="w-10 h-[1px] bg-gradient-to-l from-transparent to-zinc-500/70"></span>
+        </div>
+
+        <p class="relative z-10 text-xs tracking-[0.18em] text-zinc-700 font-normal">
+          ¡Te espero para brillar juntos! · <span class="text-zinc-900 font-semibold">Valentina XV</span>
+        </p>
+      </footer>
+
+    </div>
+  </main>
+
+  <!-- =========================================================
+       JAVASCRIPT: BOLAS DE DISCO 3D, GLITTER PORTADA, BOKEH, CONTEO Y WHATSAPP
+       ========================================================= -->
+  <script>
+    /**
+     * 0. Generador fotorrealista de racimo de bolas de disco espejo 3D con estrellas rosadas glitter.
+     *    Proyecta facetas curvas reales en 3D (latitud/longitud) con reflejos cromados de alto contraste,
+     *    sombras ambientales entre esferas, destellos especulares y estrellas rosadas con textura brillante.
+     */
+    function initDiscoClusters() {
+      const canvases = document.querySelectorAll('.disco-cluster-canvas');
+      if (!canvases.length) return;
+
+      // Renderizamos una sola vez en un canvas maestro de alta resolución para máximo detalle y rendimiento
+      const masterW = 420;
+      const masterH = 490;
+      const master = document.createElement('canvas');
+      master.width = masterW;
+      master.height = masterH;
+      const ctx = master.getContext('2d');
+      if (!ctx) return;
+
+      // Generador pseudoaleatorio determinístico para que el brillo de cada espejito sea consistente y realista
+      let seed = 4219;
+      function rand() {
+        seed = (seed * 16807) % 2147483647;
+        return (seed - 1) / 2147483646;
+      }
+
+      // Dibuja un destello fotográfico suave (lens flare)
+      function drawFlare(x, y, radius, intensity) {
+        ctx.save();
+        const grad = ctx.createRadialGradient(x, y, 0, x, y, radius);
+        grad.addColorStop(0, `rgba(255, 255, 255, ${intensity})`);
+        grad.addColorStop(0.25, `rgba(255, 255, 255, ${intensity * 0.72})`);
+        grad.addColorStop(0.6, `rgba(235, 238, 245, ${intensity * 0.22})`);
+        grad.addColorStop(1, 'rgba(255, 255, 255, 0)');
+        ctx.fillStyle = grad;
+        ctx.beginPath();
+        ctx.arc(x, y, radius, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Rayos finos cruzados de destello
+        ctx.translate(x, y);
+        ctx.fillStyle = `rgba(255, 255, 255, ${intensity * 0.95})`;
+        ctx.beginPath();
+        ctx.moveTo(0, -radius * 0.85);
+        ctx.quadraticCurveTo(radius * 0.05, -radius * 0.05, radius * 0.85, 0);
+        ctx.quadraticCurveTo(radius * 0.05, radius * 0.05, 0, radius * 0.85);
+        ctx.quadraticCurveTo(-radius * 0.05, radius * 0.05, -radius * 0.85, 0);
+        ctx.quadraticCurveTo(-radius * 0.05, -radius * 0.05, 0, -radius * 0.85);
+        ctx.closePath();
+        ctx.fill();
+        ctx.restore();
+      }
+
+      // Dibuja una bola de disco 3D realista mediante proyección esférica de espejos
+      function drawRealisticDiscoBall(cx, cy, R, rows, tiltRad) {
+        ctx.save();
+        ctx.translate(cx, cy);
+
+        // Sombra suave detrás de la esfera
+        ctx.save();
+        ctx.shadowColor = 'rgba(24, 24, 27, 0.34)';
+        ctx.shadowBlur = R * 0.24;
+        ctx.shadowOffsetY = R * 0.08;
+        ctx.beginPath();
+        ctx.arc(0, 0, R, 0, Math.PI * 2);
+        ctx.fillStyle = '#18181b';
+        ctx.fill();
+        ctx.restore();
+
+        // Recorte circular perfecto de la esfera
+        ctx.beginPath();
+        ctx.arc(0, 0, R, 0, Math.PI * 2);
+        ctx.clip();
+
+        // Base metálica oscura para las juntas entre espejitos
+        const baseGrad = ctx.createRadialGradient(-R * 0.3, -R * 0.35, R * 0.05, 0, 0, R * 1.15);
+        baseGrad.addColorStop(0, '#52525b');
+        baseGrad.addColorStop(0.55, '#18181b');
+        baseGrad.addColorStop(1, '#09090b');
+        ctx.fillStyle = baseGrad;
+        ctx.fillRect(-R, -R, R * 2, R * 2);
+
+        const cosT = Math.cos(tiltRad);
+        const sinT = Math.sin(tiltRad);
+
+        // Proyección 3D de un punto esférico (latitud, longitud) a 2D con inclinación axial
+        function project(lat, lon) {
+          const x0 = Math.cos(lat) * Math.sin(lon);
+          const y0 = Math.sin(lat);
+          const z0 = Math.cos(lat) * Math.cos(lon);
+          // Rotación leve en el plano XY para inclinación natural
+          const x = x0 * cosT - y0 * sinT;
+          const y = x0 * sinT + y0 * cosT;
+          return { x: x * R, y: y * R, nx: x, ny: y, nz: z0 };
+        }
+
+        // Fuentes de luz de estudio para reflejos cromados hiperrealistas
+        const light1 = { x: -0.48, y: -0.52, z: 0.7 };
+        const light2 = { x: 0.58, y: 0.35, z: 0.72 };
+        const light3 = { x: -0.62, y: 0.25, z: 0.74 };
+
+        for (let r = 0; r < rows; r++) {
+          const lat1 = -Math.PI / 2 + (r / rows) * Math.PI;
+          const lat2 = -Math.PI / 2 + ((r + 1) / rows) * Math.PI;
+          const latMid = (lat1 + lat2) / 2;
+          const cols = Math.max(8, Math.round(rows * 2.05 * Math.cos(latMid)));
+          const lonOffset = (r % 2) * (Math.PI / cols) * 0.35;
+
+          for (let c = 0; c < cols; c++) {
+            const lon1 = -Math.PI / 2 + (c / cols) * Math.PI + lonOffset;
+            const lon2 = -Math.PI / 2 + ((c + 1) / cols) * Math.PI + lonOffset;
+            const lonMid = (lon1 + lon2) / 2;
+
+            // Solo dibujar facetas visibles en el hemisferio frontal
+            if (Math.cos(lonMid) < -0.08) continue;
+
+            const p1 = project(lat1, lon1);
+            const p2 = project(lat1, lon2);
+            const p3 = project(lat2, lon2);
+            const p4 = project(lat2, lon1);
+            const pm = project(latMid, lonMid);
+
+            if (pm.nz <= 0.02) continue;
+
+            // Variación sutil del ángulo de cada espejito (efecto real de bola disco artesanal)
+            const jitterX = (rand() - 0.5) * 0.24;
+            const jitterY = (rand() - 0.5) * 0.24;
+            const nx = pm.nx + jitterX;
+            const ny = pm.ny + jitterY;
+            const nz = Math.max(0.05, pm.nz);
+            const len = Math.hypot(nx, ny, nz);
+            const unx = nx / len;
+            const uny = ny / len;
+            const unz = nz / len;
+
+            // Simulación de mapa de entorno de estudio (bandas claras y oscuras de alto contraste)
+            const envBand = Math.sin(unx * 6.5 + uny * 3.8) * 0.5 + 0.5;
+            const d1 = Math.max(0, unx * light1.x + uny * light1.y + unz * light1.z);
+            const d2 = Math.max(0, unx * light2.x + uny * light2.y + unz * light2.z);
+            const d3 = Math.max(0, unx * light3.x + uny * light3.y + unz * light3.z);
+
+            const spec1 = Math.pow(d1, 9) * 1.45;
+            const spec2 = Math.pow(d2, 11) * 0.95;
+            const spec3 = Math.pow(d3, 14) * 0.85;
+
+            // Contraste realista: algunos espejos reflejan sombras oscuras, otros blanco puro
+            const randomFlash = rand() > 0.87 ? 0.55 + rand() * 0.45 : (rand() < 0.22 ? -0.35 : 0);
+            let lum = 0.14 + envBand * 0.44 + spec1 + spec2 + spec3 + randomFlash;
+            // Atenuación natural de bordes (Fresnel / curvatura esférica)
+            lum = lum * (0.48 + 0.52 * Math.pow(pm.nz, 0.42));
+            lum = Math.max(0.05, Math.min(1, lum));
+
+            const v = Math.round(lum * 255);
+            const vBlue = Math.min(255, Math.round(v * 1.02));
+            const vDark = Math.max(8, Math.round(v * 0.72));
+
+            // Micro-gradiente dentro de cada espejito para sensación de vidrio real
+            const tileGrad = ctx.createLinearGradient(p1.x, p1.y, p3.x, p3.y);
+            tileGrad.addColorStop(0, `rgb(${Math.min(255, v + 22)}, ${Math.min(255, v + 22)}, ${Math.min(255, vBlue + 24)})`);
+            tileGrad.addColorStop(0.55, `rgb(${v}, ${v}, ${vBlue})`);
+            tileGrad.addColorStop(1, `rgb(${vDark}, ${vDark}, ${Math.min(255, vDark + 4)})`);
+
+            ctx.beginPath();
+            ctx.moveTo(p1.x, p1.y);
+            ctx.lineTo(p2.x, p2.y);
+            ctx.lineTo(p3.x, p3.y);
+            ctx.lineTo(p4.x, p4.y);
+            ctx.closePath();
+            ctx.fillStyle = tileGrad;
+            ctx.fill();
+
+            // Junta fina entre espejitos
+            ctx.strokeStyle = 'rgba(15, 15, 18, 0.72)';
+            ctx.lineWidth = Math.max(0.65, R * 0.0085);
+            ctx.stroke();
+          }
+        }
+
+        // Iluminación volumétrica sutil y borde de vidrio exterior
+        const volGrad = ctx.createRadialGradient(-R * 0.32, -R * 0.34, R * 0.05, 0, 0, R);
+        volGrad.addColorStop(0, 'rgba(255, 255, 255, 0.24)');
+        volGrad.addColorStop(0.55, 'rgba(255, 255, 255, 0)');
+        volGrad.addColorStop(0.84, 'rgba(18, 18, 22, 0.25)');
+        volGrad.addColorStop(1, 'rgba(9, 9, 12, 0.58)');
+        ctx.fillStyle = volGrad;
+        ctx.fillRect(-R, -R, R * 2, R * 2);
+
+        // Reflejo sutil en el contorno superior
+        ctx.beginPath();
+        ctx.arc(0, 0, R - 0.8, 0, Math.PI * 2);
+        ctx.strokeStyle = 'rgba(255, 255, 255, 0.45)';
+        ctx.lineWidth = 1.6;
+        ctx.stroke();
+
+        ctx.restore();
+      }
+
+      // Dibuja una estrella rosada con textura real de glitter fino
+      function drawGlitterPinkStar(cx, cy, outerR, rotationRad, isDeepPink) {
+        ctx.save();
+        ctx.translate(cx, cy);
+        ctx.rotate(rotationRad);
+
+        const innerR = outerR * 0.42;
+        const points = 5;
+
+        function buildStarPath() {
+          ctx.beginPath();
+          for (let i = 0; i < points * 2; i++) {
+            const radius = i % 2 === 0 ? outerR : innerR;
+            const angle = (i * Math.PI) / points - Math.PI / 2;
+            const x = Math.cos(angle) * radius;
+            const y = Math.sin(angle) * radius;
+            if (i === 0) ctx.moveTo(x, y);
+            else ctx.lineTo(x, y);
+          }
+          ctx.closePath();
+        }
+
+        // Sombra suave sobre la bola de disco
+        ctx.save();
+        ctx.shadowColor = 'rgba(24, 24, 27, 0.32)';
+        ctx.shadowBlur = 10;
+        ctx.shadowOffsetY = 3;
+        buildStarPath();
+        const starGrad = ctx.createLinearGradient(-outerR, -outerR, outerR, outerR);
+        if (isDeepPink) {
+          starGrad.addColorStop(0, '#fbcfe8');
+          starGrad.addColorStop(0.45, '#f472b6');
+          starGrad.addColorStop(1, '#db2777');
+        } else {
+          starGrad.addColorStop(0, '#fff1f7');
+          starGrad.addColorStop(0.42, '#fbcfe8');
+          starGrad.addColorStop(0.8, '#f9a8d4');
+          starGrad.addColorStop(1, '#f472b6');
+        }
+        ctx.fillStyle = starGrad;
+        ctx.fill();
+        ctx.restore();
+
+        // Recorte para llenar de micro-glitter brillante realista
+        ctx.save();
+        buildStarPath();
+        ctx.clip();
+
+        const grainCount = Math.round(outerR * 5.2);
+        for (let i = 0; i < grainCount; i++) {
+          const gx = (rand() - 0.5) * outerR * 2;
+          const gy = (rand() - 0.5) * outerR * 2;
+          const gr = 0.7 + rand() * 1.9;
+          const pick = rand();
+          if (pick > 0.68) {
+            ctx.fillStyle = `rgba(255, 255, 255, ${0.55 + rand() * 0.45})`;
+          } else if (pick > 0.35) {
+            ctx.fillStyle = isDeepPink
+              ? `rgba(244, 114, 182, ${0.55 + rand() * 0.4})`
+              : `rgba(251, 207, 232, ${0.6 + rand() * 0.4})`;
+          } else {
+            ctx.fillStyle = isDeepPink
+              ? `rgba(190, 24, 93, ${0.4 + rand() * 0.35})`
+              : `rgba(236, 72, 153, ${0.32 + rand() * 0.32})`;
+          }
+          ctx.beginPath();
+          ctx.arc(gx, gy, gr, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        ctx.restore();
+
+        // Borde luminoso delicado
+        buildStarPath();
+        ctx.strokeStyle = 'rgba(255, 255, 255, 0.72)';
+        ctx.lineWidth = 1.2;
+        ctx.stroke();
+
+        ctx.restore();
+      }
+
+      // 1) Esferas secundarias de fondo (igual a la composición de la foto de referencia)
+      drawRealisticDiscoBall(196, 102, 76, 16, -0.18);  // Esfera superior
+      drawRealisticDiscoBall(154, 392, 72, 15, 0.14);   // Esfera inferior izquierda
+      drawRealisticDiscoBall(248, 368, 64, 14, -0.22);  // Esfera inferior derecha
+
+      // 2) Esfera principal grande al frente
+      drawRealisticDiscoBall(204, 244, 134, 22, -0.2);
+
+      // 3) Destellos fotográficos blancos sobre los reflejos de espejo
+      drawFlare(164, 72, 26, 0.92);
+      drawFlare(146, 178, 36, 0.98);
+      drawFlare(266, 304, 24, 0.88);
+      drawFlare(114, 248, 22, 0.82);
+      drawFlare(242, 396, 20, 0.8);
+
+      // 4) Estrellas rosadas con glitter realista (misma ubicación que la referencia)
+      drawGlitterPinkStar(296, 138, 46, 0.24, false);   // Estrella rosada pastel grande (arriba derecha)
+      drawGlitterPinkStar(342, 198, 32, -0.26, true);   // Estrella rosa intensa mediana (derecha)
+      drawGlitterPinkStar(102, 320, 44, -0.32, false);  // Estrella rosada pastel (abajo izquierda)
+
+      // Copiar el render maestro de alta calidad en todas las instancias de la página
+      canvases.forEach((target) => {
+        if (typeof target.getContext !== 'function') return;
+        target.width = masterW;
+        target.height = masterH;
+        const tctx = target.getContext('2d');
+        if (tctx) {
+          tctx.clearRect(0, 0, masterW, masterH);
+          tctx.drawImage(master, 0, 0);
+        }
+      });
+    }
+
+    /**
+     * 0.5. Bandas de glitter plateado denso en la portada (arriba y abajo de las cintas metálicas).
+     *      Replica la estética de brillos plateados concentrados cerca de la cinta y difuminados hacia afuera.
+     */
+    function initHeroGlitterStrips() {
+      const topCanvas = document.getElementById('hero-glitter-top');
+      const bottomCanvas = document.getElementById('hero-glitter-bottom');
+      if (!topCanvas || !bottomCanvas) return;
+
+      function renderStrip(canvas, edgeAtBottom) {
+        const rect = canvas.getBoundingClientRect();
+        if (!rect.width || !rect.height) return;
+
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        const w = rect.width;
+        const h = rect.height;
+        canvas.width = w * dpr;
+        canvas.height = h * dpr;
+        const ctx = canvas.getContext('2d');
+        if (!ctx) return;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        ctx.clearRect(0, 0, w, h);
+
+        // Fondo suave plateado que se desvanece alejándose de la cinta metálica
+        const bgGrad = ctx.createLinearGradient(0, edgeAtBottom ? 0 : h, 0, edgeAtBottom ? h : 0);
+        bgGrad.addColorStop(0, 'rgba(218, 220, 226, 0)');
+        bgGrad.addColorStop(0.42, 'rgba(208, 210, 218, 0.42)');
+        bgGrad.addColorStop(1, 'rgba(186, 188, 198, 0.72)');
+        ctx.fillStyle = bgGrad;
+        ctx.fillRect(0, 0, w, h);
+
+        // Polvo y confeti de glitter plateado con mayor densidad junto a la cinta
+        const count = Math.round(w * 1.65);
+        for (let i = 0; i < count; i++) {
+          const x = Math.random() * w;
+          // Distribución cuadrática para concentrar brillo cerca de la cinta plateada
+          const bias = Math.pow(Math.random(), 0.58);
+          const y = edgeAtBottom ? h * (1 - bias * 0.96) : h * (bias * 0.96);
+          const distFactor = edgeAtBottom ? y / h : 1 - y / h;
+
+          const size = 1.1 + Math.random() * (3.4 * (0.45 + 0.55 * distFactor));
+          const tone = Math.random();
+          let fill;
+          if (tone > 0.62) {
+            fill = `rgba(255, 255, 255, ${0.55 + Math.random() * 0.45})`;
+          } else if (tone > 0.34) {
+            fill = `rgba(228, 228, 234, ${0.55 + Math.random() * 0.4})`;
+          } else if (tone > 0.14) {
+            fill = `rgba(161, 161, 170, ${0.45 + Math.random() * 0.42})`;
+          } else {
+            fill = `rgba(105, 105, 116, ${0.38 + Math.random() * 0.38})`;
+          }
+
+          ctx.save();
+          ctx.translate(x, y);
+          ctx.rotate(Math.random() * Math.PI);
+          ctx.fillStyle = fill;
+
+          // Mezcla de confeti circular y facetas hexagonales/cuadradas de glitter real
+          if (Math.random() > 0.45) {
+            ctx.beginPath();
+            ctx.arc(0, 0, size * 0.58, 0, Math.PI * 2);
+            ctx.fill();
+          } else {
+            ctx.fillRect(-size * 0.5, -size * 0.5, size, size * 0.85);
+          }
+          ctx.restore();
+        }
+
+        // Destellos blancos grandes (lens flares) como en la imagen de referencia
+        const flarePositions = edgeAtBottom
+          ? [
+              { x: w * 0.2, y: h * 0.66, r: 19 },
+              { x: w * 0.62, y: h * 0.56, r: 24 },
+              { x: w * 0.88, y: h * 0.72, r: 21 },
+            ]
+          : [
+              { x: w * 0.16, y: h * 0.36, r: 22 },
+              { x: w * 0.48, y: h * 0.28, r: 18 },
+              { x: w * 0.78, y: h * 0.44, r: 24 },
+            ];
+
+        for (const f of flarePositions) {
+          ctx.save();
+          const g = ctx.createRadialGradient(f.x, f.y, 0, f.x, f.y, f.r);
+          g.addColorStop(0, 'rgba(255, 255, 255, 0.98)');
+          g.addColorStop(0.32, 'rgba(255, 255, 255, 0.65)');
+          g.addColorStop(1, 'rgba(255, 255, 255, 0)');
+          ctx.fillStyle = g;
+          ctx.beginPath();
+          ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+          ctx.fill();
+
+          ctx.translate(f.x, f.y);
+          ctx.fillStyle = 'rgba(255, 255, 255, 0.95)';
+          ctx.beginPath();
+          ctx.moveTo(0, -f.r * 0.9);
+          ctx.quadraticCurveTo(f.r * 0.08, -f.r * 0.08, f.r * 0.9, 0);
+          ctx.quadraticCurveTo(f.r * 0.08, f.r * 0.08, 0, f.r * 0.9);
+          ctx.quadraticCurveTo(-f.r * 0.08, f.r * 0.08, -f.r * 0.9, 0);
+          ctx.quadraticCurveTo(-f.r * 0.08, -f.r * 0.08, 0, -f.r * 0.9);
+          ctx.closePath();
+          ctx.fill();
+          ctx.restore();
+        }
+      }
+
+      function renderAll() {
+        renderStrip(topCanvas, true);
+        renderStrip(bottomCanvas, false);
+      }
+
+      renderAll();
+      window.addEventListener('resize', renderAll);
+    }
+
+    /**
+     * 1. Fondo animado en Canvas inspirado en la textura blanco-plateada con glitter y bokeh:
+     *    - Zona superior: destellos suaves blancos y estrellitas de 4 puntas.
+     *    - Zona media/inferior: banda densa de brillos plateados (glitter) y círculos bokeh blancos/perla.
+     */
+    function initSparkleCanvas() {
+      const canvas = document.getElementById('sparkle-canvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      if (!ctx) return;
+
+      let width = 0;
+      let height = 0;
+      let bokehCircles = [];
+      let glitterBand = [];
+      let topStars = [];
+
+      function resizeCanvas() {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        width = window.innerWidth;
+        height = window.innerHeight;
+        canvas.width = width * dpr;
+        canvas.height = height * dpr;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        createParticles();
+      }
+
+      function createParticles() {
+        const isMobile = width < 640;
+        const bokehCount = isMobile ? 38 : 65;
+        const glitterCount = isMobile ? 190 : 320;
+        const starCount = isMobile ? 22 : 36;
+
+        // Luces bokeh blancas y plateadas concentradas sobre todo de la mitad hacia abajo
+        bokehCircles = Array.from({ length: bokehCount }, () => {
+          const lowerBias = Math.random() < 0.78;
+          return {
+            x: Math.random() * width,
+            y: lowerBias ? height * (0.45 + Math.random() * 0.58) : Math.random() * height * 0.5,
+            r: lowerBias ? 10 + Math.random() * 34 : 8 + Math.random() * 20,
+            vy: -(0.04 + Math.random() * 0.14),
+            vx: (Math.random() - 0.5) * 0.1,
+            alpha: lowerBias ? 0.35 + Math.random() * 0.45 : 0.25 + Math.random() * 0.3,
+            phase: Math.random() * Math.PI * 2,
+            isPureWhite: Math.random() > 0.35,
+          };
+        });
+
+        // Polvo de glitter plateado brillante concentrado en la franja horizontal media-baja y suave arriba
+        glitterBand = Array.from({ length: glitterCount }, () => {
+          const inHorizon = Math.random() < 0.72;
+          return {
+            x: Math.random() * width,
+            y: inHorizon
+              ? height * (0.52 + Math.random() * 0.28)
+              : Math.random() * height,
+            r: 0.7 + Math.random() * 2.1,
+            vy: -(0.03 + Math.random() * 0.12),
+            vx: (Math.random() - 0.5) * 0.08,
+            phase: Math.random() * Math.PI * 2,
+            speed: 0.025 + Math.random() * 0.055,
+            tone: Math.random() > 0.45 ? 'white' : 'silver',
+          };
+        });
+
+        // Destellos blancos de 4 puntas flotando especialmente en la zona superior
+        topStars = Array.from({ length: starCount }, () => ({
+          x: Math.random() * width,
+          y: Math.random() * height * 0.75,
+          size: 4 + Math.random() * 10,
+          phase: Math.random() * Math.PI * 2,
+          speed: 0.02 + Math.random() * 0.04,
+          vy: -(0.03 + Math.random() * 0.1),
+        }));
+      }
+
+      function drawFourPointStar(x, y, size, opacity) {
+        ctx.save();
+        ctx.translate(x, y);
+        ctx.globalAlpha = opacity;
+        ctx.fillStyle = '#ffffff';
+        ctx.shadowColor = 'rgba(255, 255, 255, 1)';
+        ctx.shadowBlur = 12;
+
+        ctx.beginPath();
+        ctx.moveTo(0, -size);
+        ctx.quadraticCurveTo(size * 0.14, -size * 0.14, size, 0);
+        ctx.quadraticCurveTo(size * 0.14, size * 0.14, 0, size);
+        ctx.quadraticCurveTo(-size * 0.14, size * 0.14, -size, 0);
+        ctx.quadraticCurveTo(-size * 0.14, -size * 0.14, 0, -size);
+        ctx.closePath();
+        ctx.fill();
+        ctx.restore();
+      }
+
+      function animate() {
+        ctx.clearRect(0, 0, width, height);
+
+        // Franja de resplandor plateado suave en la zona media-baja
+        const bandGrad = ctx.createLinearGradient(0, height * 0.45, 0, height);
+        bandGrad.addColorStop(0, 'rgba(255, 255, 255, 0)');
+        bandGrad.addColorStop(0.35, 'rgba(212, 212, 218, 0.35)');
+        bandGrad.addColorStop(0.6, 'rgba(180, 180, 190, 0.25)');
+        bandGrad.addColorStop(1, 'rgba(255, 255, 255, 0.4)');
+        ctx.fillStyle = bandGrad;
+        ctx.fillRect(0, height * 0.45, width, height * 0.55);
+
+        // Luces bokeh blancas/perladas
+        for (const b of bokehCircles) {
+          b.x += b.vx;
+          b.y += b.vy;
+          b.phase += 0.012;
+          if (b.y + b.r < 0) b.y = height + b.r;
+          if (b.x - b.r > width) b.x = -b.r;
+          if (b.x + b.r < 0) b.x = width + b.r;
+
+          const glow = b.alpha * (0.72 + 0.28 * Math.sin(b.phase));
+          const grad = ctx.createRadialGradient(b.x, b.y, 0, b.x, b.y, b.r);
+          if (b.isPureWhite) {
+            grad.addColorStop(0, `rgba(255, 255, 255, ${glow})`);
+            grad.addColorStop(0.68, `rgba(255, 255, 255, ${glow * 0.55})`);
+            grad.addColorStop(1, 'rgba(255, 255, 255, 0)');
+          } else {
+            grad.addColorStop(0, `rgba(244, 244, 248, ${glow})`);
+            grad.addColorStop(0.65, `rgba(196, 196, 206, ${glow * 0.45})`);
+            grad.addColorStop(1, 'rgba(212, 212, 218, 0)');
+          }
+
+          ctx.fillStyle = grad;
+          ctx.beginPath();
+          ctx.arc(b.x, b.y, b.r, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        // Partículas glitter plateadas y blancas
+        for (const g of glitterBand) {
+          g.x += g.vx;
+          g.y += g.vy;
+          g.phase += g.speed;
+          if (g.y < -5) g.y = height + 5;
+          if (g.x < -5) g.x = width + 5;
+          if (g.x > width + 5) g.x = -5;
+
+          const twinkle = 0.25 + 0.75 * Math.abs(Math.sin(g.phase));
+          ctx.beginPath();
+          ctx.arc(g.x, g.y, g.r, 0, Math.PI * 2);
+          ctx.fillStyle =
+            g.tone === 'white'
+              ? `rgba(255, 255, 255, ${twinkle})`
+              : `rgba(130, 130, 142, ${twinkle * 0.75})`;
+          ctx.fill();
+        }
+
+        // Destellos luminosos de 4 puntas
+        for (const s of topStars) {
+          s.y += s.vy;
+          s.phase += s.speed;
+          if (s.y < -15) {
+            s.y = height * 0.75;
+            s.x = Math.random() * width;
+          }
+          const opacity = Math.pow(Math.abs(Math.sin(s.phase)), 2) * 0.95;
+          if (opacity > 0.1) {
+            drawFourPointStar(s.x, s.y, s.size, opacity);
+          }
+        }
+
+        requestAnimationFrame(animate);
+      }
+
+      resizeCanvas();
+      window.addEventListener('resize', resizeCanvas);
+      animate();
+    }
+
+    /**
+     * 2. Conteo regresivo en tiempo real hasta el 16 de enero de 2027 a las 21:00 hs (Argentina UTC-3).
+     */
+    function initCountdown() {
+      const targetDate = new Date('2027-01-16T21:00:00-03:00').getTime();
+      const daysEl = document.getElementById('cd-days');
+      const hoursEl = document.getElementById('cd-hours');
+      const minutesEl = document.getElementById('cd-minutes');
+      const secondsEl = document.getElementById('cd-seconds');
+      const statusEl = document.getElementById('cd-status');
+
+      if (!daysEl || !hoursEl || !minutesEl || !secondsEl) return;
+
+      function update() {
+        const now = Date.now();
+        const diff = targetDate - now;
+
+        if (diff <= 0) {
+          daysEl.textContent = '00';
+          hoursEl.textContent = '00';
+          minutesEl.textContent = '00';
+          secondsEl.textContent = '00';
+          if (statusEl) statusEl.classList.remove('hidden');
+          return;
+        }
+
+        const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+        const minutes = Math.floor((diff / (1000 * 60)) % 60);
+        const seconds = Math.floor((diff / 1000) % 60);
+
+        daysEl.textContent = String(days).padStart(2, '0');
+        hoursEl.textContent = String(hours).padStart(2, '0');
+        minutesEl.textContent = String(minutes).padStart(2, '0');
+        secondsEl.textContent = String(seconds).padStart(2, '0');
+      }
+
+      update();
+      setInterval(update, 1000);
+    }
+
+    /**
+     * 3. Confirmación de asistencia interactiva por WhatsApp (+54 9 3877 59-2792).
+     */
+    function initRSVP() {
+      const form = document.getElementById('rsvp-form');
+      const nameInput = document.getElementById('guest-name');
+      const btnDecrease = document.getElementById('btn-decrease');
+      const btnIncrease = document.getElementById('btn-increase');
+      const countEl = document.getElementById('guest-count');
+      const summaryEl = document.getElementById('guest-summary');
+      const feedbackEl = document.getElementById('rsvp-feedback');
+
+      if (!form || !btnDecrease || !btnIncrease || !countEl) return;
+
+      let count = 1;
+      const MIN_GUESTS = 1;
+      const MAX_GUESTS = 10;
+      const WHATSAPP_NUMBER = '5493877592792';
+
+      function updateCountUI() {
+        countEl.textContent = String(count);
+        if (summaryEl) {
+          summaryEl.textContent =
+            count === 1
+              ? 'Confirmás asistencia para 1 persona'
+              : `Confirmás asistencia para ${count} personas`;
+        }
+        btnDecrease.disabled = count <= MIN_GUESTS;
+        btnIncrease.disabled = count >= MAX_GUESTS;
+        btnDecrease.style.opacity = count <= MIN_GUESTS ? '0.45' : '1';
+        btnIncrease.style.opacity = count >= MAX_GUESTS ? '0.45' : '1';
+      }
+
+      btnDecrease.addEventListener('click', () => {
+        if (count > MIN_GUESTS) {
+          count -= 1;
+          updateCountUI();
+        }
+      });
+
+      btnIncrease.addEventListener('click', () => {
+        if (count < MAX_GUESTS) {
+          count += 1;
+          updateCountUI();
+        }
+      });
+
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const guestName = nameInput ? nameInput.value.trim() : '';
+        const peopleText = count === 1 ? '1 persona' : `${count} personas`;
+
+        const message = guestName
+          ? `¡Hola! Soy ${guestName} y confirmo asistencia a los XV años de Valentina (16 de enero a las 21:00 hs). Vamos a asistir ${peopleText}.`
+          : `¡Hola! Confirmo asistencia a los XV años de Valentina (16 de enero a las 21:00 hs). Vamos a asistir ${peopleText}.`;
+
+        const waUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+
+        if (feedbackEl) {
+          feedbackEl.classList.remove('hidden');
+          setTimeout(() => feedbackEl.classList.add('hidden'), 3500);
+        }
+
+        window.open(waUrl, '_blank', 'noopener,noreferrer');
+      });
+
+      updateCountUI();
+    }
+
+    /**
+     * 4. Animaciones suaves al hacer scroll (IntersectionObserver).
+     */
+    function initScrollReveal() {
+      const elements = document.querySelectorAll('.reveal');
+      if (!('IntersectionObserver' in window)) {
+        elements.forEach((el) => el.classList.add('visible'));
+        return;
+      }
+
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('visible');
+              observer.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.12 }
+      );
+
+      elements.forEach((el) => observer.observe(el));
+    }
+
+    // Inicializar todo cuando cargue la ventana
+    window.onload = function () {
+      try {
+        initDiscoClusters();
+        initHeroGlitterStrips();
+        initSparkleCanvas();
+        initCountdown();
+        initRSVP();
+        initScrollReveal();
+      } catch (err) {
+        console.error('Error al inicializar la invitación:', err);
+      }
+    };
+  </script>
+</body>
+</html>
